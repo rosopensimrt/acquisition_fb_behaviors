@@ -57,15 +57,15 @@ class Acquire_EverythingSM(Behavior):
 		# parameters of this behavior
 		self.add_parameter('run_insoles', True)
 		self.add_parameter('run_id', True)
-		self.add_parameter('run_so', True)
+		self.add_parameter('run_so', False)
 		self.add_parameter('run_vicon_controller', True)
 		self.add_parameter('remove_path', '/srv/host_data')
 		self.add_parameter('append_path', 'd:/ViconData')
 		self.add_parameter('vicon_ip', '192.168.1.103')
 		self.add_parameter('vicon_port', 1030)
 		self.add_parameter('session_id', 'SESSION0')
-		self.add_parameter('activity_name', 'walking1')
-		self.add_parameter('subject_id', 'EX02RE')
+		self.add_parameter('activity_name', 'test')
+		self.add_parameter('subject_id', 'test')
 		self.add_parameter('weight', 72)
 		self.add_parameter('height', 1.70)
 		self.add_parameter('insole_size', 'S6 (42-43)')
@@ -74,7 +74,7 @@ class Acquire_EverythingSM(Behavior):
 		self.add_parameter('show_viz_extensive', False)
 		self.add_parameter('record_rosbag', False)
 		self.add_parameter('dummy_insoles', False)
-		self.add_parameter('insole_delay', -0.02)
+		self.add_parameter('insole_delay', -0.05)
 
 		# references to used behaviors
 		self.add_behavior(imu_startup_sequenceSM, 'Imu_Startup_Sequence')
@@ -115,7 +115,7 @@ class Acquire_EverythingSM(Behavior):
 	def create(self):
 		save_dir = "/srv/host_data/tmp"
 		tmux_yaml_path = self.find_pkg("acquisition_of_raw_data")+"/config/"
-		imu_list = ["torso","pelvis","femur_r","tibia_r","talus_r","femur_l","pylon_l","foot_l"]
+		imu_list = ["torso","pelvis","femur_l","tibia_l","talus_l","femur_r","tibia_r","talus_r"]
 		calib_sound_file = "/srv/host_data/calib.wav"
 		ik_yaml = "plus_ik.yaml"
 		insole_yaml = "dummy_insoles.yaml" if self.dummy_insoles else "insoles_only.yaml"
@@ -131,8 +131,8 @@ class Acquire_EverythingSM(Behavior):
 		export_vars = {"MODEL_FILE":model_file,"MOMENT_ARM_LIB":moment_arm_lib,"NUM_PROC_SO":4,"USE_AR":self.use_ar_markers_in_ik,"COMBINED_ACQUISITION":self.combined_acquisition}
 		combined_perspective_file = self.find_pkg("rqt_acquisition")+"/Control_Acquisition_small_tabs.perspective"
 		common_vars = {"SHOW_VIZ_OTHER":self.show_viz_extensive,}
-		imu_yaml_file = "imusAmputeeL.yaml"
-		foot_left_name = "foot_l"
+		imu_yaml_file = "imus2392.yaml"
+		foot_left_name = "calcn_l"
 		foot_right_name = "calcn_r"
 		# x:1420 y:614, x:289 y:786
 		_state_machine = OperatableStateMachine(outcomes=['finished', 'failed'])
@@ -307,7 +307,7 @@ class Acquire_EverythingSM(Behavior):
 
 			# x:234 y:169
 			OperatableStateMachine.add('GRF_names_setter',
-										SetRosParamState(namespace_prefix="/id_node", param_dic={"grf_right_apply_to_body":foot_right_name, "grf_left_apply_to_body":foot_left_name}),
+										SetRosParamState(namespace_prefix="", param_dic={"id_node/grf_right_apply_to_body":foot_right_name, "id_node/grf_left_apply_to_body":foot_left_name, "insole_placement/imu_yaml_file":imu_yaml_file, "insole_placement/imu_list":imu_list}),
 										transitions={'continue': 'insoles_simple_scaling', 'failed': 'failed'},
 										autonomy={'continue': Autonomy.Off, 'failed': Autonomy.Off})
 

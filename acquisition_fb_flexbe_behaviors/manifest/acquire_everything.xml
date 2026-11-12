@@ -29,7 +29,7 @@
 
 		<param type="boolean" name="run_id" default="True" label="run_id" hint="Sets the run_id" />
 
-		<param type="boolean" name="run_so" default="True" label="run_so" hint="Sets the run_so" />
+		<param type="boolean" name="run_so" default="False" label="run_so" hint="Sets the run_so" />
 
 		<param type="boolean" name="run_vicon_controller" default="True" label="run_vicon_controller" hint="Sets the run_vicon_controller" />
 
@@ -46,9 +46,9 @@
 
 		<param type="text" name="session_id" default="SESSION0" label="session_id" hint="Sets the session_id" />
 
-		<param type="text" name="activity_name" default="walking1" label="activity_name" hint="Sets the activity_name" />
+		<param type="text" name="activity_name" default="test" label="activity_name" hint="Sets the activity_name" />
 
-		<param type="text" name="subject_id" default="EX02RE" label="subject_id" hint="Sets the subject_id" />
+		<param type="text" name="subject_id" default="test" label="subject_id" hint="Sets the subject_id" />
 
 		<param type="numeric" name="weight" default="72" label="weight [kg]" hint="Sets the weight">
 			<min value="0" />
@@ -64,6 +64,7 @@
 			<option value="S3 (36-37)" />
 			<option value="S4 (38-39)" />
 			<option value="S6 (42-43)" />
+			<option value="S7  (44-45)" />
 		</param>
 
 		<param type="boolean" name="combined_acquisition" default="True" label="combined_acquisition" hint="Sets the combined_acquisition" />
@@ -76,7 +77,7 @@
 
 		<param type="boolean" name="dummy_insoles" default="False" label="dummy_insoles" hint="Sets the dummy_insoles" />
 
-		<param type="numeric" name="insole_delay" default="-0.02" label="insole_delay [s]" hint="Sets the insole_delay">
+		<param type="numeric" name="insole_delay" default="-0.05" label="insole_delay [s]" hint="Sets the insole_delay">
 			<min value="-1" />
 			<max value="1" />
 		</param>
