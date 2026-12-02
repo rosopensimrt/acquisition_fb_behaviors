@@ -12,13 +12,16 @@ class VariableTmuxSetupFromYamlState(EventState):
         starts tmux
 §
     -- startup_yaml 	file   This is a dict read from a yaml file  	
+    -- yaml_param   	string Optional ROS param holding a yaml file name (added 2026-12-02). If set and the
+                           	param exists when the state is entered, that file (in the directory of
+                           	startup_yaml) is loaded instead of startup_yaml.
 
     <= continue 			Given time has passed.
     <= failed 				Example for a failure outcome.
 
     '''
 
-    def __init__(self, session_name, startup_yaml, append_node=[]):
+    def __init__(self, session_name, startup_yaml, append_node=[], yaml_param=""):
         # Declare outcomes, input_keys, and output_keys by calling the super constructor with the corresponding arguments.
         super(VariableTmuxSetupFromYamlState, self).__init__(outcomes = ['continue', 'failed'],
                 input_keys = ["node_start_list","load_env"],
@@ -43,6 +46,7 @@ class VariableTmuxSetupFromYamlState(EventState):
                 #print(exc)
 
         self._startup_file = startup_yaml
+        self._yaml_param = yaml_param
     def execute(self, userdata):
         userdata.node_start_list.extend(self._append_nodes) 
         if self._errors:
@@ -53,6 +57,16 @@ class VariableTmuxSetupFromYamlState(EventState):
 
     def on_enter(self, userdata):
         rospy.loginfo("envs:"+repr(userdata.load_env))
+        if self._yaml_param and rospy.has_param(self._yaml_param):
+            runtime_yaml = os.path.join(os.path.dirname(self._startup_file), os.path.basename(rospy.get_param(self._yaml_param)))
+            try:
+                with open(runtime_yaml) as stream:
+                    self._startup_dic = yaml.safe_load(stream)
+                Logger.loginfo(f"using {runtime_yaml} (from param {self._yaml_param})")
+            except Exception as exc:
+                self._errors.append(exc)
+                Logger.logerr(f"could not load {runtime_yaml} from param {self._yaml_param}: {exc!r}")
+                return
         self._tmux_manager = TmuxManager(self._session_name, load_env=userdata.load_env)
         ## TODO: this only works if you have a single session
         if not self._tmux_manager.srv.sessions:

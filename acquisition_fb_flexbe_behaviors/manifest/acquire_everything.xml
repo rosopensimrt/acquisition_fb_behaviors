@@ -46,18 +46,11 @@
 
 		<param type="text" name="session_id" default="SESSION0" label="session_id" hint="Sets the session_id" />
 
-		<param type="text" name="activity_name" default="test" label="activity_name" hint="Sets the activity_name" />
-
 		<param type="text" name="subject_id" default="test" label="subject_id" hint="Sets the subject_id" />
 
-		<param type="numeric" name="weight" default="72" label="weight [kg]" hint="Sets the weight">
+		<param type="numeric" name="weight" default="0" label="weight override [kg] (0 = from model)" hint="0: rqt_acquisition takes the subject weight from the selected model mass. &gt;0: use this value instead">
 			<min value="0" />
 			<max value="1000" />
-		</param>
-
-		<param type="numeric" name="height" default="1.70" label="height [m]" hint="Sets the height">
-			<min value="0" />
-			<max value="3" />
 		</param>
 
 		<param type="enum" name="insole_size" default="S6 (42-43)" label="insole_size" hint="Sets the insole_size">
@@ -67,15 +60,11 @@
 			<option value="S7  (44-45)" />
 		</param>
 
-		<param type="boolean" name="combined_acquisition" default="True" label="combined_acquisition" hint="Sets the combined_acquisition" />
-
-		<param type="boolean" name="use_ar_markers_in_ik" default="False" label="use_ar_markers_in_ik" hint="Sets the use_ar_markers_in_ik" />
-
-		<param type="boolean" name="show_viz_extensive" default="False" label="show_viz_extensive" hint="Sets the show_viz_extensive" />
-
-		<param type="boolean" name="record_rosbag" default="False" label="record_rosbag" hint="Sets the record_rosbag" />
+		<param type="boolean" name="record_raw_imu_bag" default="True" label="record_raw_imu_bag" hint="Save every raw x-IMU3 message of each trial at full rate in &lt;trial&gt;_imu_raw.bag (osrt_ros imu_raw_recorder)" />
 
 		<param type="boolean" name="dummy_insoles" default="False" label="dummy_insoles" hint="Sets the dummy_insoles" />
+
+		<param type="boolean" name="dummy_imus" default="False" label="dummy_imus" hint="Start dummy IMU publishers instead of connecting to the x-IMU3s" />
 
 		<param type="numeric" name="insole_delay" default="-0.05" label="insole_delay [s]" hint="Sets the insole_delay">
 			<min value="-1" />

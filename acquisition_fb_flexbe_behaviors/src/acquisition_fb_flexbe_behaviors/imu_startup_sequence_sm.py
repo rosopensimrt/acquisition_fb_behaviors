@@ -116,7 +116,7 @@ class imu_startup_sequenceSM(Behavior):
 		with _state_machine:
 			# x:133 y:64
 			OperatableStateMachine.add('Load_IMU_Nodes',
-										VariableTmuxSetupFromYamlState(session_name=use_session, startup_yaml=tmux_yaml_path+self.imu_yaml_file, append_node=[]),
+										VariableTmuxSetupFromYamlState(session_name=use_session, startup_yaml=tmux_yaml_path+self.imu_yaml_file, append_node=[], yaml_param="/rqt_acquisition/imu_yaml_file"),
 										transitions={'continue': 'Wait_for_Imu_Start_Services', 'failed': 'failed'},
 										autonomy={'continue': Autonomy.Off, 'failed': Autonomy.Off},
 										remapping={'node_start_list': 'disregard', 'load_env': 'imu_export_vars'})
