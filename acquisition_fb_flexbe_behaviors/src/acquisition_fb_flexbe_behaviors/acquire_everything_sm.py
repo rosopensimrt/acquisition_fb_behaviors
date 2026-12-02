@@ -115,7 +115,7 @@ class Acquire_EverythingSM(Behavior):
 	def create(self):
 		save_dir = "/srv/host_data/tmp"
 		tmux_yaml_path = self.find_pkg("acquisition_of_raw_data")+"/config/"
-		imu_list = ["torso","pelvis","femur_l","tibia_l","talus_l","femur_r","tibia_r","talus_r"]
+		imu_list = ["torso","pelvis","femur_l","pylon_l","foot_l","femur_r","tibia_r","talus_r"]
 		calib_sound_file = "/srv/host_data/calib.wav"
 		ik_yaml = "plus_ik.yaml"
 		insole_yaml = "dummy_insoles.yaml" if self.dummy_insoles else "insoles_only.yaml"
@@ -131,8 +131,8 @@ class Acquire_EverythingSM(Behavior):
 		export_vars = {"MODEL_FILE":model_file,"MOMENT_ARM_LIB":moment_arm_lib,"NUM_PROC_SO":4,"USE_AR":self.use_ar_markers_in_ik,"COMBINED_ACQUISITION":self.combined_acquisition}
 		combined_perspective_file = self.find_pkg("rqt_acquisition")+"/Control_Acquisition_small_tabs.perspective"
 		common_vars = {"SHOW_VIZ_OTHER":self.show_viz_extensive,}
-		imu_yaml_file = "imus2392.yaml"
-		foot_left_name = "calcn_l"
+		imu_yaml_file = "imusAmputeeL.yaml"
+		foot_left_name = "foot_l"
 		foot_right_name = "calcn_r"
 		# x:1420 y:614, x:289 y:786
 		_state_machine = OperatableStateMachine(outcomes=['finished', 'failed'])
